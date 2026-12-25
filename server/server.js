@@ -15,7 +15,7 @@ const app = express(),
 
 server.listen(config.port);
 
-games = {};
+global.games = Object.create(null);
 
 myIo(io);
 

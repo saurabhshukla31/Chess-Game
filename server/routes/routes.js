@@ -10,7 +10,7 @@ module.exports = app => {
         });
     });
     app.get('/black', (req, res) => {
-        if (!games[req.query.code]) {
+        if (typeof req.query.code !== 'string' || !Object.prototype.hasOwnProperty.call(games, req.query.code)) {
             return res.redirect('/?error=invalidCode');
         }
 
